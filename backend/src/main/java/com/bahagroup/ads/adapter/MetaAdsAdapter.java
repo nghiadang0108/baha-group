@@ -9,6 +9,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 
 import java.time.LocalDate;
@@ -260,11 +262,13 @@ public class MetaAdsAdapter implements AdPlatformAdapter {
         String token = appProperties.getMeta().getAccessToken().trim();
         String targetStatus = activate ? "ACTIVE" : "PAUSED";
         try {
+            MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
+            form.add("status", targetStatus);
             restClient.post()
                     .uri(GRAPH_BASE + "/" + draft.getExternalCampaignId())
                     .header("Authorization", "Bearer " + token)
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .body(Map.of("status", targetStatus))
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                    .body(form)
                     .retrieve()
                     .body(String.class);
 
@@ -342,11 +346,21 @@ public class MetaAdsAdapter implements AdPlatformAdapter {
     }
 
     private String postGraphAndGetId(String url, String token, Map<String, Object> body) throws Exception {
+        MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
+        for (Map.Entry<String, Object> entry : body.entrySet()) {
+            Object val = entry.getValue();
+            if (val == null) continue;
+            if (val instanceof Map<?, ?> || val instanceof List<?>) {
+                form.add(entry.getKey(), objectMapper.writeValueAsString(val));
+            } else {
+                form.add(entry.getKey(), String.valueOf(val));
+            }
+        }
         String resp = restClient.post()
                 .uri(url)
                 .header("Authorization", "Bearer " + token)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(body)
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                .body(form)
                 .retrieve()
                 .body(String.class);
         JsonNode node = objectMapper.readTree(resp);
