@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: baha_ads
+      POSTGRES_USER: ${DB_USER:-baha_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-baha_secret_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-baha_user} -d baha_ads"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      DB_URL: jdbc:postgresql://postgres:5432/baha_ads
+      DB_USER: ${DB_USER:-baha_user}
+      DB_PASSWORD: ${DB_PASSWORD:-baha_secret_password}
+      DB_DRIVER: org.postgresql.Driver
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-strong-32-char-secret}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      META_ACCESS_TOKEN: ${META_ACCESS_TOKEN:-}
+      META_AD_ACCOUNT_ID: ${META_AD_ACCOUNT_ID:-}
+      META_PAGE_ID: ${META_PAGE_ID:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      BUDGET_APPROVAL_THRESHOLD_VND: ${BUDGET_APPROVAL_THRESHOLD_VND:-2000000}
+      CORS_ALLOWED_ORIGINS: http://localhost,http://localhost:80,http://localhost:5173
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:

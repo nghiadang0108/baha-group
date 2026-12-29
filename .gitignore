@@ -1,0 +1,25 @@
+# Env secrets - KHÔNG BAO GIỜ ĐẨY LÊN GIT
+.env
+.env.local
+.env*.local
+
+# Java / Maven
+backend/target/
+backend/.mvn/
+*.jar
+*.war
+
+# Node / ReactJS
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime data
+data/
+backend/data/
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
