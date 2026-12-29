@@ -16,7 +16,29 @@ public class AdsAssistantApplication {
 
     public static void main(String[] args) {
         loadDotEnvIfPresent();
+        normalizeDatabaseProperties();
         SpringApplication.run(AdsAssistantApplication.class, args);
+    }
+
+    private static void normalizeDatabaseProperties() {
+        String dbUrl = System.getProperty("DB_URL");
+        if (dbUrl == null || dbUrl.isBlank()) {
+            dbUrl = System.getenv("DB_URL");
+        }
+        if (dbUrl != null && !dbUrl.isBlank()) {
+            String fixed = dbUrl.trim();
+            if (fixed.startsWith("postgres://")) {
+                fixed = "jdbc:postgresql://" + fixed.substring("postgres://".length());
+            } else if (fixed.startsWith("postgresql://")) {
+                fixed = "jdbc:" + fixed;
+            }
+            System.setProperty("DB_URL", fixed);
+            if (fixed.startsWith("jdbc:postgresql:")
+                    && System.getProperty("DB_DRIVER") == null
+                    && System.getenv("DB_DRIVER") == null) {
+                System.setProperty("DB_DRIVER", "org.postgresql.Driver");
+            }
+        }
     }
 
     /**
