@@ -18,7 +18,6 @@ interface DashboardOverviewProps {
   telegramLogs: TelegramLogEntry[];
   telegramConfigured: boolean;
   onStartNew: () => void;
-  onStartBeautyDemo: () => void;
   onGoToManager: () => void;
 }
 
@@ -28,7 +27,6 @@ export function DashboardOverview({
   telegramLogs,
   telegramConfigured,
   onStartNew,
-  onStartBeautyDemo,
   onGoToManager,
 }: DashboardOverviewProps) {
   const totalBudgetPlanned = campaigns.reduce(
@@ -36,11 +34,10 @@ export function DashboardOverview({
     0
   );
   const pendingCount = campaigns.filter((c) => c.status === "Chờ phê duyệt").length;
-  const activeOrSimCount = campaigns.filter(
+  const activeCount = campaigns.filter(
     (c) =>
       c.status === "Đang chạy thực tế" ||
-      c.status === "Đã gửi nền tảng" ||
-      c.status === "Mô phỏng"
+      c.status === "Đã gửi nền tảng"
   ).length;
 
   return (
@@ -58,22 +55,14 @@ export function DashboardOverview({
               Sẵn sàng thu hút thêm khách hàng mới hôm nay?
             </h2>
             <p className="text-sm text-slate-300">
-              Thiết lập quảng cáo trả phí chỉ với 7 bước đơn giản, xem trước trực tiếp trên điện thoại và nhận thông báo tự động qua Telegram.
+              Thiết lập quảng cáo trả phí chỉ với 7 bước đơn giản, xem trước trực tiếp trên điện thoại và nhận báo cáo tự động qua Telegram.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={onStartBeautyDemo}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              <Sparkles className="h-4 w-4" />
-              Dùng mẫu Spa TP.HCM
-            </button>
-            <button
-              type="button"
               onClick={onStartNew}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500"
             >
               <PlusCircle className="h-4 w-4" />
               Tạo quảng cáo mới
@@ -93,20 +82,20 @@ export function DashboardOverview({
             {campaigns.length}
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Đã lưu trong hệ thống
+            Đã tạo trên hệ thống
           </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Đã sẵn sàng / Mô phỏng</span>
+            <span>Đang chạy / Đã gửi Meta</span>
             <TrendingUp className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="mt-2 text-2xl font-bold text-emerald-700">
-            {activeOrSimCount}
+            {activeCount}
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Hoạt động hoặc sẵn sàng chạy
+            Kết nối trực tiếp nền tảng
           </div>
         </div>
 
@@ -201,7 +190,7 @@ export function DashboardOverview({
                   <CheckCircle2 className="h-3 w-3" /> Đã kết nối
                 </>
               ) : (
-                "Chưa cấu hình .env"
+                "Chưa cấu hình"
               )}
             </span>
           </div>

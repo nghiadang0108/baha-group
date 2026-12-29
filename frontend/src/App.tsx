@@ -167,45 +167,6 @@ export default function App() {
     }
   }, [user]);
 
-  const applyBeautyDemoScenario = () => {
-    const today = new Date().toISOString().slice(0, 10);
-    setDraft({
-      id: "",
-      platform: "meta",
-      campaignName: "Chăm sóc sắc đẹp TP.HCM - Thu hút khách tư vấn",
-      productName: "Dịch vụ chăm sóc sắc đẹp & trẻ hóa da chuyên sâu",
-      productDescription:
-        "Liệu trình chăm sóc da mặt thư giãn, làm sạch sâu và phục hồi da tự nhiên tại TP.HCM. Tư vấn 1-1 trước khi làm, chi phí rõ ràng.",
-      media: null,
-      objective: "messages",
-      location: "TP.HCM",
-      ageMin: 24,
-      ageMax: 48,
-      gender: "female",
-      audienceInterests: [
-        "Chăm sóc da & làm đẹp",
-        "Spa & Thư giãn",
-        "Mỹ phẩm chính hãng",
-      ],
-      budgetType: "daily",
-      budgetAmount: 200_000,
-      durationDays: 7,
-      startDate: today,
-      adHeadline: "Ưu đãi Chăm sóc sắc đẹp tại TP.HCM – Đặt lịch tư vấn 1-1",
-      adPrimaryText:
-        "Bạn đang tìm dịch vụ chăm sóc sắc đẹp uy tín, nhẹ nhàng và rõ ràng chi phí ngay tại TP.HCM?\n\nLiệu trình chăm sóc da mặt thư giãn, làm sạch sâu và phục hồi da tự nhiên. Tư vấn 1-1 trước khi làm.\n\nNhấn \"Nhắn tin tư vấn ngay\" để được chuyên viên kiểm tra và giữ suất ưu đãi hôm nay!",
-      callToAction: "Nhắn tin tư vấn ngay",
-      status: "Bản nháp",
-    });
-    setStep(1);
-    setActiveTab("wizard");
-    setConfirmedSafe(false);
-    setBanner({
-      type: "info",
-      text: "Đã điền sẵn tình huống mẫu (Chủ cửa hàng làm đẹp tại TP.HCM - 200.000đ/ngày × 7 ngày). Bạn có thể xem trước mẫu quảng cáo ngay bên phải!",
-    });
-  };
-
   const handleRequestSuggestion = async () => {
     setLoadingSuggestion(true);
     setBanner(null);
@@ -497,10 +458,10 @@ export default function App() {
                 className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                   metaLive
                     ? "bg-emerald-500/20 text-emerald-300"
-                    : "bg-indigo-500/20 text-indigo-300"
+                    : "bg-amber-500/20 text-amber-300"
                 }`}
               >
-                {metaLive ? "API Thật" : "Mô phỏng"}
+                {metaLive ? "Đã kết nối" : "Chưa gắn API"}
               </span>
             </div>
             <div className="flex items-center justify-between">
@@ -632,7 +593,6 @@ export default function App() {
                 setStep(1);
                 setActiveTab("wizard");
               }}
-              onStartBeautyDemo={applyBeautyDemoScenario}
               onGoToManager={() => setActiveTab("manager")}
             />
           )}
@@ -659,7 +619,7 @@ export default function App() {
 
           {activeTab === "wizard" && (
             <div className="space-y-6">
-              {/* Thanh tiêu đề + Nút điền mẫu */}
+              {/* Thanh tiêu đề */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
@@ -669,14 +629,6 @@ export default function App() {
                     Điền thông tin bên trái — Xem trước mẫu quảng cáo thực tế ngay bên phải
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={applyBeautyDemoScenario}
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  Điền nhanh tình huống mẫu: Spa làm đẹp TP.HCM
-                </button>
               </div>
 
               {/* Stepper */}
@@ -729,25 +681,25 @@ export default function App() {
                               {
                                 id: "meta",
                                 name: "Facebook / Instagram Ads",
-                                badge: "Nền tảng chính",
-                                desc: "Phù hợp nhất cho cửa hàng dịch vụ, làm đẹp, nhắn tin tư vấn.",
+                                badge: "Khuyên dùng",
+                                desc: "Hiển thị trên Bảng tin Facebook, Messenger và Instagram.",
                               },
                               {
                                 id: "zalo",
                                 name: "Zalo Ads",
-                                badge: "Adapter mở rộng",
+                                badge: "Sắp ra mắt",
                                 desc: "Quảng cáo trên hệ sinh thái Zalo OA.",
                               },
                               {
                                 id: "tiktok",
                                 name: "TikTok Ads",
-                                badge: "Adapter mở rộng",
+                                badge: "Sắp ra mắt",
                                 desc: "Quảng cáo video ngắn trên TikTok.",
                               },
                               {
                                 id: "google",
                                 name: "Google Ads",
-                                badge: "Adapter mở rộng",
+                                badge: "Sắp ra mắt",
                                 desc: "Quảng cáo Tìm kiếm & YouTube.",
                               },
                             ] as const
@@ -1327,8 +1279,8 @@ export default function App() {
                               {budgetEst.requiresManagerApproval
                                 ? "Chờ phê duyệt"
                                 : metaLive
-                                  ? "Đã gửi nền tảng (PAUSED)"
-                                  : "Mô phỏng (an toàn)"}
+                                  ? "Đã gửi lên Meta Ads (Tạm dừng an toàn)"
+                                  : "Đã lưu (Chưa kết nối Meta Ads)"}
                             </strong>
                           </div>
                         </div>
