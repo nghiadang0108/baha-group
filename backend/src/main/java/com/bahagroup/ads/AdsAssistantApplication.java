@@ -33,10 +33,11 @@ public class AdsAssistantApplication {
                 fixed = "jdbc:" + fixed;
             }
             System.setProperty("DB_URL", fixed);
-            if (fixed.startsWith("jdbc:postgresql:")
-                    && System.getProperty("DB_DRIVER") == null
-                    && System.getenv("DB_DRIVER") == null) {
-                System.setProperty("DB_DRIVER", "org.postgresql.Driver");
+            if (fixed.startsWith("jdbc:postgresql:")) {
+                if (System.getProperty("DB_DRIVER") == null && System.getenv("DB_DRIVER") == null) {
+                    System.setProperty("DB_DRIVER", "org.postgresql.Driver");
+                }
+                System.setProperty("spring.jpa.database-platform", "org.hibernate.dialect.PostgreSQLDialect");
             }
         }
     }
