@@ -176,6 +176,11 @@ public class MetaAdsAdapter implements AdPlatformAdapter {
             // 2. Tạo AdSet gắn vào campaign_id
             Map<String, Object> adSetBody = new LinkedHashMap<>((Map<String, Object>) payload.get("adSet"));
             adSetBody.put("campaign_id", campId);
+            String pageId = appProperties.getMeta().getPageId().trim();
+            if ("messages".equalsIgnoreCase(draft.getObjective()) && !pageId.isEmpty()) {
+                adSetBody.put("destination_type", "MESSENGER");
+                adSetBody.put("promoted_object", Map.of("page_id", pageId));
+            }
             // Lọc các field chuẩn Meta khi gửi thật
             Map<String, Object> targeting = new LinkedHashMap<>((Map<String, Object>) adSetBody.get("targeting"));
             targeting.put("geo_locations", Map.of("countries", List.of("VN")));
@@ -190,7 +195,6 @@ public class MetaAdsAdapter implements AdPlatformAdapter {
 
             // 3. Tạo AdCreative & Ad (nếu đã cấu hình META_PAGE_ID)
             String adId = null;
-            String pageId = appProperties.getMeta().getPageId().trim();
             if (!pageId.isEmpty()) {
                 Map<String, Object> creativeBody = (Map<String, Object>) payload.get("adCreative");
                 String creativeId = postGraphAndGetId(
