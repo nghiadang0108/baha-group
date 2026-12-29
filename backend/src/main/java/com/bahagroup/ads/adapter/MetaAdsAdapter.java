@@ -99,7 +99,7 @@ public class MetaAdsAdapter implements AdPlatformAdapter {
         campaign.put("name", name);
         campaign.put("objective", metaObjective);
         campaign.put("status", "PAUSED");
-        campaign.put("special_ad_categories", List.of());
+        campaign.put("special_ad_categories", List.of("NONE"));
 
         Map<String, Object> adSet = new LinkedHashMap<>();
         adSet.put("name", name + " - Nhóm đối tượng");
