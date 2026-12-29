@@ -34,7 +34,7 @@ import type {
   TelegramLogEntry,
   UserInfo,
 } from "./types";
-import { apiFetch, getAuthToken, setAuthToken } from "./utils/api";
+import { apiFetch, apiUrl, getAuthToken, setAuthToken } from "./utils/api";
 import {
   estimateBudget,
   formatVnd,
@@ -117,7 +117,7 @@ export default function App() {
   const loadAll = async () => {
     try {
       const [hRes, cRes] = await Promise.all([
-        fetch("/api/health"),
+        fetch(apiUrl("/api/health")),
         apiFetch("/api/campaigns"),
       ]);
       if (hRes.ok) {

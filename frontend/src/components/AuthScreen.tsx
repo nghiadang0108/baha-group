@@ -10,7 +10,7 @@ import {
   User,
 } from "lucide-react";
 import type { UserInfo } from "../types";
-import { setAuthToken } from "../utils/api";
+import { apiUrl, setAuthToken } from "../utils/api";
 
 interface AuthScreenProps {
   onAuthenticated: (user: UserInfo) => void;
@@ -36,7 +36,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
           ? { email, password }
           : { email, password, fullName, shopName };
 
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiUrl(endpoint), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
