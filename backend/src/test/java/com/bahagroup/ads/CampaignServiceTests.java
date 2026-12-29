@@ -104,6 +104,7 @@ class CampaignServiceTests {
         Map<String, Object> campaignNode = (Map<String, Object>) res.payloadPreview().get("campaign");
         assertEquals("PAUSED", campaignNode.get("status"));
         assertEquals("OUTCOME_ENGAGEMENT", campaignNode.get("objective"));
+        assertEquals(false, campaignNode.get("is_adset_budget_sharing_enabled"));
     }
 
     @Test
