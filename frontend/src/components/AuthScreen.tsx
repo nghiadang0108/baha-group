@@ -55,7 +55,10 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       setAuthToken(data.token);
       onAuthenticated(data.user);
     } catch {
-      setError("Không kết nối được tới máy chủ Spring Boot (port 8080).");
+      const targetUrl = apiUrl("/api/auth");
+      setError(
+        `Không kết nối được tới máy chủ Backend (${targetUrl}). Nếu mới mở lại Render, hãy đợi ~30 giây rồi bấm lại.`
+      );
     } finally {
       setLoading(false);
     }
